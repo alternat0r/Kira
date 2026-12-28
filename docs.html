@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Kira documentation</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/docs.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+<header>
+  <h1>Kira documentation</h1>
+  <p>Version 1.0.0 · a free, offline and private spreadsheet. <a href="./" target="_top">Open Kira</a></p>
+</header>
+<nav aria-label="Contents">
+  <a href="#start">Getting started</a><a href="#files">Opening and saving</a><a href="#tabs">Multiple documents</a><a href="#pages">A4 pages and thumbnails</a>
+  <a href="#editing">Editing</a><a href="#formatting">Formatting</a><a href="#formulas">Formulas</a><a href="#tables">Tables</a><a href="#pictures">Pictures</a>
+  <a href="#charts">Charts</a><a href="#data">Sort, filter, rules</a><a href="#pivot">Pivot summary</a><a href="#versions">Versions and recent files</a>
+  <a href="#print">Print and PDF</a><a href="#install">Install and offline</a><a href="#shortcuts">Shortcuts</a><a href="#limits">Limits and privacy</a><a href="#changes">What's new</a>
+</nav>
+<main>
+
+<section id="start">
+  <h2>Getting started</h2>
+  <p>The main page lets you start a <b>New spreadsheet</b>, <b>Open</b> a file, share Kira or <b>Install</b> it. The moon / sun button at the top switches dark mode, and <b>About</b> opens this documentation.</p>
+  <img src="docs/img/home.png" alt="Kira main page with batik background" loading="lazy">
+  <p>Click the <b>K Kira</b> logo at any time to come back to the main page. Your open documents stay open.</p>
+  <img src="docs/img/home-dark.png" alt="Main page in dark mode" loading="lazy">
+</section>
+
+<section id="files">
+  <h2>Opening and saving</h2>
+  <ul>
+    <li><b>Open</b> (<kbd>Ctrl</kbd>+<kbd>O</kbd>, main page or <i>File</i> tab) reads <code>.xlsx</code>, <code>.xlsm</code> (macros are not run or kept), <code>.csv</code>, <code>.tsv</code> and <code>.txt</code>.</li>
+    <li><b>Drag and drop</b> files anywhere on the window. Dropping a picture inserts it into the current sheet.</li>
+    <li>Files larger than <b>50 MB</b> show a warning first, so you can cancel.</li>
+    <li>Opening a file never adds a blank document or blank page after it.</li>
+    <li><b>Download .xlsx</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) saves an Excel file. <b>Export CSV</b> saves the current sheet.</li>
+  </ul>
+  <img src="docs/img/editor.png" alt="A workbook opened in Kira" loading="lazy">
+</section>
+
+<section id="tabs">
+  <h2>Multiple documents</h2>
+  <p>Every document has a tab at the top. Click to switch, double-click to rename, <b>×</b> to close, <b>＋</b> (or <kbd>Alt</kbd>+<kbd>N</kbd>) for a new one. A dot means there are changes you have not downloaded. The left pane lists the open files too.</p>
+  <p>Inside a document, sheet tabs sit at the bottom. Right-click one to rename, duplicate, move or delete it.</p>
+</section>
+
+<section id="pages">
+  <h2>A4 pages and thumbnails</h2>
+  <p>Kira uses <b>A4</b> paper. When a document opens it is zoomed so that one page fills the screen width. Dashed lines show where pages break. Click the zoom percentage (or <i>View → Fit width</i>) to fit again, and use <b>+ / −</b> or <kbd>Ctrl</kbd>+scroll to zoom.</p>
+  <p>The left pane shows a thumbnail of <b>every page</b> of every sheet. Click one to jump to it. Hide or show the pane with the <b>▤</b> button.</p>
+  <img src="docs/img/pages.png" alt="Page thumbnails in the left pane" loading="lazy">
+  <p><i>Page → Page setup</i> sets orientation, margins, printed gridlines and "fit all columns on one page".</p>
+</section>
+
+<section id="editing">
+  <h2>Editing</h2>
+  <ul>
+    <li>Type to replace a cell; <kbd>F2</kbd> or double-click to edit it. <kbd>Alt</kbd>+<kbd>Enter</kbd> adds a new line.</li>
+    <li>Drag the small square at the corner of the selection to <b>fill</b> a series (numbers, dates, "Item 1").</li>
+    <li>Cut, copy and paste work inside Kira and with other applications. Right-click for <i>paste values</i> or <i>paste formatting</i>.</li>
+    <li>Right-click row or column headers to insert, delete, hide or resize. Drag a header edge to resize; double-click it to fit.</li>
+    <li><i>View</i> freezes rows and columns. <kbd>Ctrl</kbd>+<kbd>F</kbd> finds and replaces.</li>
+    <li>Undo and redo with <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Y</kbd>.</li>
+  </ul>
+</section>
+
+<section id="formatting">
+  <h2>Formatting</h2>
+  <p>The <i>Home</i> tab has fonts, size, bold, italic, underline, strikethrough, text and fill colours, borders, alignment, wrap, merge, format painter and number formats (including Ringgit, percent, dates and custom codes).</p>
+  <p><b>Conditional ▾</b> highlights values, duplicates, top or bottom items, and adds colour scales or data bars.</p>
+  <img src="docs/img/conditional.png" alt="Conditional formatting and data bars" loading="lazy">
+</section>
+
+<section id="formulas">
+  <h2>Formulas</h2>
+  <p>Start with <code>=</code>. While typing you can click or drag cells to insert their address; <kbd>F4</kbd> cycles <code>$</code> references. References work across sheets (<code>=Sales!B2</code>) and with names (select cells, type a name in the name box).</p>
+  <p><i>Formulas → Insert function</i> lists every supported function: maths and statistics (SUM, AVERAGE, SUMIFS, COUNTIFS…), logic (IF, IFS, IFERROR…), lookup (VLOOKUP, XLOOKUP, INDEX, MATCH…), text, date and finance.</p>
+  <img src="docs/img/functions.png" alt="Function list" loading="lazy">
+  <p>Errors: <code>#DIV/0!</code> divide by zero, <code>#REF!</code> missing cell, <code>#NAME?</code> unknown function or name, <code>#VALUE!</code> wrong type, <code>#N/A</code> not found, <code>#CIRC!</code> a formula that depends on itself.</p>
+</section>
+
+<section id="tables">
+  <h2>Tables</h2>
+  <p>Select your data (or one cell in it) and choose <i>Insert → Table</i> (<kbd>Alt</kbd>+<kbd>T</kbd>). Pick one of twelve preset styles, header row, banded rows, a totals row and a bold first column.</p>
+  <img src="docs/img/table-dialog.png" alt="Table style gallery" loading="lazy">
+  <p>To change the style later, click inside the table and choose <i>Table styles</i>. Typing directly under a table extends it.</p>
+</section>
+
+<section id="pictures">
+  <h2>Pictures and cropping</h2>
+  <p><i>Insert → Picture</i>, paste, or drop an image. The crop window opens straight away: drag the handles or pick Square, 4:3, 16:9 and so on.</p>
+  <img src="docs/img/crop.png" alt="Cropping a picture" loading="lazy">
+  <p>Move a picture by dragging it and resize it with the handles (hold <kbd>Shift</kbd> to stretch). Double-click to crop again: the original is kept, so you can always reset.</p>
+</section>
+
+<section id="charts">
+  <h2>Charts</h2>
+  <p>Select labels and numbers, then <i>Insert → Chart</i>: column, bar, line, area, pie, doughnut or scatter. Double-click a chart to change it. Charts follow your data as it changes.</p>
+  <img src="docs/img/chart.png" alt="A chart on a sheet" loading="lazy">
+</section>
+
+<section id="data">
+  <h2>Sort, filter and input rules</h2>
+  <ul>
+    <li><i>Data → A→Z / Z→A</i> sorts by the current column; <i>Sort…</i> uses up to three columns.</li>
+    <li><i>Data → Filter</i> adds ▼ buttons to the header row. Untick values to hide rows.</li>
+    <li><i>Data → Validation</i> makes drop-down lists, or limits numbers and text length.</li>
+    <li><i>Insert → Comment</i> (<kbd>Shift</kbd>+<kbd>F2</kbd>) attaches a note; a red corner marks it.</li>
+  </ul>
+  <img src="docs/img/filter.png" alt="Filter window" loading="lazy">
+</section>
+
+<section id="pivot">
+  <h2>Pivot summary</h2>
+  <p><i>Data → Pivot summary</i> groups rows by one field (and optionally columns by another) and shows the sum, count, average, minimum or maximum on a new sheet. It is a snapshot: create it again after the data changes.</p>
+  <img src="docs/img/pivot.png" alt="Pivot summary sheet" loading="lazy">
+</section>
+
+<section id="versions">
+  <h2>Versions and recent files</h2>
+  <p>Kira keeps the <b>20 most recent documents</b> in this browser and saves them as you work. They are listed on the main page.</p>
+  <p><i>File → Save version</i> keeps a named snapshot; a snapshot is also taken when you download. <i>Version history</i> restores one (undoable) or opens it as a copy. Up to 30 versions are kept per document.</p>
+  <img src="docs/img/versions.png" alt="Version history" loading="lazy">
+  <p><b>Important:</b> this storage belongs to your browser. Clearing site data removes it, so download the files you want to keep.</p>
+</section>
+
+<section id="print">
+  <h2>Print and PDF</h2>
+  <p><kbd>Ctrl</kbd>+<kbd>P</kbd> prints A4 pages exactly as the thumbnails show them. Choose "Save as PDF" in the print window to make a PDF. Up to 200 pages are printed at a time.</p>
+</section>
+
+<section id="install">
+  <h2>Install and offline use</h2>
+  <p>Press <b>Install</b> on the main page to add Kira to your computer or phone. After your first visit it also works with no internet connection. If your browser has no one-click install, the button shows the menu steps.</p>
+</section>
+
+<section id="shortcuts">
+  <h2>Keyboard shortcuts</h2>
+  <table>
+    <tr><th>Keys</th><th>Action</th></tr>
+    <tr><td>Arrows, Tab, Enter</td><td>Move</td></tr>
+    <tr><td>Ctrl + arrows</td><td>Jump to the edge of data</td></tr>
+    <tr><td>Shift + arrows / click</td><td>Extend selection</td></tr>
+    <tr><td>Home, Ctrl + Home / End</td><td>Start of row, first / last cell</td></tr>
+    <tr><td>F2 · F4 · F9</td><td>Edit · cycle $ · recalculate</td></tr>
+    <tr><td>Ctrl + C / X / V</td><td>Copy / cut / paste</td></tr>
+    <tr><td>Ctrl + D / R</td><td>Fill down / right</td></tr>
+    <tr><td>Ctrl + Z / Y</td><td>Undo / redo</td></tr>
+    <tr><td>Ctrl + B / I / U</td><td>Bold / italic / underline</td></tr>
+    <tr><td>Alt + =</td><td>AutoSum</td></tr>
+    <tr><td>Alt + T</td><td>Table</td></tr>
+    <tr><td>Alt + N</td><td>New document</td></tr>
+    <tr><td>Alt + ↓</td><td>Open a drop-down list</td></tr>
+    <tr><td>Ctrl + PageUp / PageDown</td><td>Previous / next sheet</td></tr>
+    <tr><td>Ctrl + O / S / P</td><td>Open / download / print</td></tr>
+    <tr><td>Ctrl + F / H</td><td>Find and replace</td></tr>
+    <tr><td>F1</td><td>Documentation</td></tr>
+  </table>
+  <p>On a Mac use ⌘ in place of Ctrl for copy, paste, undo, bold, find, open, save and print.</p>
+</section>
+
+<section id="limits">
+  <h2>Limits and privacy</h2>
+  <p>Kira covers everyday spreadsheet work but is not all of Microsoft Excel. It does <b>not</b> support macros / VBA, live PivotTables, dynamic array formulas, external links, the old <code>.xls</code> format or password-protected files. When you open and re-save a file, features Kira does not know about (for example shapes, sparklines, header and footer text) are not kept, so keep your original.</p>
+  <p>Nothing you open is uploaded. Kira is a static web page with no server, no accounts and no tracking.</p>
+</section>
+
+<section id="changes">
+  <h2>What's new</h2>
+  <h3>1.0.0 — 28 December 2026</h3>
+  <p>First release: spreadsheet editing and formulas, Excel and CSV files, multiple documents, A4 pages with thumbnails, tables, pictures with cropping, charts, filtering, conditional formatting, validation, pivot summaries, version history, printing, dark mode and offline install.</p>
+</section>
+</main>
+</body>
+</html>

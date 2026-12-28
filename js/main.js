@@ -32,8 +32,9 @@ import print from './features/print.js';
 import batik from './features/batik.js';
 import sharing from './features/share.js';
 import installer from './features/installer.js';
+import aboutMenu from './features/aboutMenu.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts, sortfilter, find, condformat, validation, notes, pivot, formulas, print, batik, sharing, installer];
+const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts, sortfilter, find, condformat, validation, notes, pivot, formulas, print, batik, sharing, installer, aboutMenu];
 
 initGrid();
 for (const feature of features) feature();

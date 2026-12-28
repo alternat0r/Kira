@@ -149,3 +149,55 @@ dialog label input, dialog label select, dialog label textarea { color: var(--te
   #ribbon { flex-wrap: nowrap; overflow-x: auto; }
   #topbar { padding: 4px 6px; gap: 4px; }
 }
+
+/* ---- document tabs ---- */
+.doctab { display: flex; flex: none; align-items: center; border: 1px solid var(--edge); border-radius: 9px; overflow: hidden; }
+.doctab button { border: 0; border-radius: 0; background: none; }
+.doctab .name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doctab .close { padding: 5px 9px; color: var(--muted); }
+.doctab.active { background: var(--soft); border-color: var(--accent); }
+.doctab.active .name { color: var(--accent); font-weight: 600; }
+.newtab { flex: none; border-color: transparent; }
+
+/* ---- main page ---- */
+#home { flex: 1; min-height: 0; overflow: auto; position: relative; }
+.home-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 36px 18px 90px; }
+.hero { text-align: center; }
+.hero h1 { font-size: clamp(30px, 6vw, 48px); margin: 8px 0; }
+.hero h1 span { color: var(--accent); }
+.slogan { color: var(--accent2); font-size: 20px; margin: 4px 0; letter-spacing: 1px; }
+.home-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 10px; }
+button.big { padding: 11px 20px; border-radius: 12px; font-size: 15px; }
+.hint { color: var(--muted); font-size: 13px; }
+.recent h2 { font-size: 17px; margin-top: 30px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.card { position: relative; }
+.card .open { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: 3px; padding: 8px; border-radius: 12px; text-align: left; }
+.card img, .card .noimg { width: 100%; height: 130px; object-fit: cover; object-position: top; background: #fff; border-radius: 6px; border: 1px solid var(--edge); }
+.card .noimg { display: grid; place-items: center; font-size: 40px; color: #999; }
+.card strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card small { color: var(--muted); }
+.card .forget { position: absolute; top: 3px; right: 3px; padding: 1px 8px; border-radius: 99px; color: var(--danger); }
+
+/* ---- left pane ---- */
+#sidebar { width: 176px; flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--paper); border-right: 1px solid var(--edge); }
+#sidebar h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 8px 12px 4px; }
+#sidebar .files { flex: none; max-height: 30%; overflow: auto; border-bottom: 1px solid var(--edge); padding-bottom: 6px; }
+#sidebar .files button { display: block; width: calc(100% - 12px); margin: 0 6px; border: 0; background: none; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sidebar .files button.active { background: var(--soft); color: var(--accent); font-weight: 600; }
+#sidebar .pages { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 2px 10px 20px; overscroll-behavior: contain; }
+.sheetname { font-size: 12px; font-weight: 700; margin: 8px 2px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thumb { display: flex; flex-direction: column; gap: 3px; align-items: center; width: 100%; padding: 6px; margin-bottom: 6px; background: none; border: 2px solid transparent; font-size: 12px; color: var(--muted); }
+.thumb canvas { display: block; height: auto; background: #fff; box-shadow: 0 1px 6px var(--shadow); pointer-events: none; }
+.thumb[aria-current] { border-color: var(--accent); background: var(--soft); color: var(--accent); }
+@media (max-width: 760px) {
+  #sidebar { position: absolute; inset: 0 auto 0 0; z-index: 5; box-shadow: 6px 0 18px var(--shadow); }
+}
+
+#dropOverlay { position: fixed; inset: 0; z-index: 60; background: #5b2a86cc; color: #fff; display: grid; place-items: center; font-size: 28px; font-weight: 700; pointer-events: none; }
+#dropOverlay div { border: 3px dashed #ffc457; border-radius: 20px; padding: 40px 60px; }
+.versions { list-style: none; padding: 0; margin: 0; }
+.versions li { display: flex; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--edge); flex-wrap: wrap; }
+.versions li div { flex: 1; min-width: 160px; display: flex; flex-direction: column; }
+.versions small { color: var(--muted); }
+.appversion { font-size: 12px; color: var(--muted); white-space: nowrap; }

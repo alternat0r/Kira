@@ -8,8 +8,9 @@ import clipboard from './features/clipboard.js';
 import sheets from './features/sheets.js';
 import statusbar from './features/statusbar.js';
 import theme from './features/theme.js';
+import home from './features/home.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure, clipboard, sheets, statusbar, theme];
+const features = [format, structure, clipboard, sheets, statusbar, theme, home];
 
 initGrid();
 for (const feature of features) feature();
@@ -19,7 +20,7 @@ $('#zoomOut').onclick = () => setZoom(grid.zoom / 1.15);
 $('#logo').onclick = () => app.emit('goHome');
 app.on('show', () => app.renderRibbon());
 app.on('change', () => app.updateRibbon());
-app.newDoc();
+app.show(-1);
 app.emit('ready');
 
 window.kira = { app, grid };

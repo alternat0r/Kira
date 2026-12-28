@@ -460,7 +460,7 @@ function onKey(e) {
   else if (e.key === 'F2') startEdit();
   else if (e.key === 'Backspace') startEdit('', 'enter');
   else if (e.key === 'Delete') clearSelection();
-  else if (!ctrl && e.key.length === 1) startEdit(e.key, 'enter');
+  else if (e.key.length === 1 && (!ctrl && !e.altKey || e.getModifierState('AltGraph'))) startEdit(e.key, 'enter');
   else return;
   e.preventDefault();
 }

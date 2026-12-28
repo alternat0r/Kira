@@ -174,7 +174,13 @@ export async function writeXLSX(wb) {
         cols.push(name);
         if (t.header) headerText.set(t.r1 * 16384 + c, name);
       }
-      return { ...t, cols };
+      // a totals row can only hold labels and formulas; with typed numbers it is exported as a data row
+      let total = t.total;
+      for (let c = t.c1; total && c <= t.c2; c++) {
+        const cell = sh.cells.get(t.r2 * 16384 + c);
+        if (cell && !cell.f && (cell.v ?? '') !== '' && typeof cell.v !== 'string') total = false;
+      }
+      return { ...t, total, cols };
     });
 
     const rows = new Map();
@@ -284,7 +290,13 @@ export async function writeXLSX(wb) {
         const filterRef = rangeName({ ...t, r2: t.total ? t.r2 - 1 : t.r2 });
         add(`xl/tables/table${id}.xml`, HEAD + `<table ${NS} id="${id}" name="Table${id}" displayName="Table${id}" ref="${rangeName(t)}"${t.header ? '' : ' headerRowCount="0"'}${t.total ? ' totalsRowCount="1"' : ''}>` +
           (t.header ? `<autoFilter ref="${filterRef}"/>` : '') +
-          `<tableColumns count="${t.cols.length}">${t.cols.map((name, j) => `<tableColumn id="${j + 1}" name="${x(name)}"/>`).join('')}</tableColumns>` +
+          `<tableColumns count="${t.cols.length}">${t.cols.map((name, j) => {
+            // Excel treats a totals row as damaged unless every filled cell is declared here
+            const cell = t.total && sh.cells.get(t.r2 * 16384 + t.c1 + j);
+            const open = `<tableColumn id="${j + 1}" name="${x(name)}"`;
+            if (cell?.f) return `${open} totalsRowFunction="custom"><totalsRowFormula>${x(fileFormula(cell.f))}</totalsRowFormula></tableColumn>`;
+            return cell && (cell.v ?? '') !== '' ? `${open} totalsRowLabel="${x(cell.v)}"/>` : `${open}/>`;
+          }).join('')}</tableColumns>` +
           `<tableStyleInfo name="${x(t.style)}" showFirstColumn="${+!!t.firstCol}" showLastColumn="0" showRowStripes="${+!!t.banded}" showColumnStripes="0"/></table>`, `${CT}.spreadsheetml.table+xml`);
         body += `<tablePart r:id="${rel('table', `../tables/table${id}.xml`)}"/>`;
       }

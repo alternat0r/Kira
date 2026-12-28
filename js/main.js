@@ -1,0 +1,19 @@
+import { app } from './app.js';
+import { initGrid, setZoom, grid } from './grid/view.js';
+import { $ } from './ui.js';
+
+// Each feature module registers its own ribbon buttons, menus and event handlers.
+const features = [];
+
+initGrid();
+for (const feature of features) feature();
+
+$('#zoomIn').onclick = () => setZoom(grid.zoom * 1.15);
+$('#zoomOut').onclick = () => setZoom(grid.zoom / 1.15);
+$('#logo').onclick = () => app.emit('goHome');
+app.on('show', () => app.renderRibbon());
+app.on('change', () => app.updateRibbon());
+app.newDoc();
+app.emit('ready');
+
+window.kira = { app, grid };

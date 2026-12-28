@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kira — spreadsheets in your browser</title>
+  <meta name="description" content="Kira is a free, offline, private spreadsheet that runs in your browser. Open and save Excel files; nothing is uploaded.">
+  <meta name="theme-color" content="#5b2a86">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved theme before first paint.
+    document.documentElement.dataset.theme =
+      localStorage.getItem('kira.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body class="at-home">
+  <header id="topbar">
+    <button id="logo" title="Home"><span class="mark">K</span><span class="word">Kira</span></button>
+    <nav id="tabs" aria-label="Open documents"></nav>
+    <div id="topActions"></div>
+  </header>
+
+  <main id="home"></main>
+
+  <section id="editor" hidden>
+    <div id="ribbonTabs" role="tablist"></div>
+    <div id="ribbon"></div>
+    <div id="formulaBar">
+      <input id="nameBox" aria-label="Name box" autocomplete="off" spellcheck="false">
+      <span class="fx">fx</span>
+      <input id="formula" aria-label="Formula bar" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="workspace">
+      <aside id="sidebar" hidden></aside>
+      <div id="stage" tabindex="0" aria-label="Spreadsheet">
+        <canvas id="grid"></canvas>
+        <div id="spacer"></div>
+        <textarea id="cellEditor" hidden spellcheck="false" aria-label="Cell editor"></textarea>
+      </div>
+    </div>
+    <footer id="bottombar">
+      <div id="sheetTabs"></div>
+      <div id="status"><span id="statusText">Ready</span><span id="statusCalc"></span></div>
+      <div id="zoomBox">
+        <button id="zoomOut" title="Zoom out">−</button>
+        <button id="zoomPct" title="Fit page width">100%</button>
+        <button id="zoomIn" title="Zoom in">+</button>
+      </div>
+    </footer>
+  </section>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

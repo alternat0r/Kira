@@ -17,8 +17,9 @@ import dragdrop from './features/dragdrop.js';
 import sizeguard from './features/sizeguard.js';
 import recent from './features/recent.js';
 import versions from './features/versions.js';
+import tables from './features/tables.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions];
+const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables];
 
 initGrid();
 for (const feature of features) feature();

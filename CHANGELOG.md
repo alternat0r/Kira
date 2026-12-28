@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 — 2026-12-28
+
+Documents open at 100% view instead of fitted to the screen width. New 1:1 button next to the zoom controls.
+
 ## 1.1.2 — 2026-12-28
 
 Redesigned About window.

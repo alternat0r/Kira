@@ -11,7 +11,7 @@ A free, offline and private spreadsheet that runs in your browser. It opens and 
 - Spreadsheet grid with about 180 worksheet functions, cross-sheet references and named ranges
 - Cell formatting, number formats (including Ringgit), merge, freeze panes, format painter
 - Multiple open documents and multiple worksheets
-- A4 pages: fit to screen width, page breaks, thumbnails of every page, print / save as PDF
+- A4 pages: 100% view by default, fit to screen width, page breaks, thumbnails of every page, print / save as PDF
 - Tables with preset styles, pictures with cropping, charts
 - Sort, filter, find and replace, conditional formatting, data validation, comments, pivot summaries
 - Excel and CSV import / export, drag and drop, a warning for files over 50 MB

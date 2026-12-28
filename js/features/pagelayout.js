@@ -2,7 +2,7 @@
 import { app } from '../app.js';
 import { $, el, modal } from '../ui.js';
 import { paginate, contentSize } from '../core/pages.js';
-import { grid, setZoom, redraw, layout, HEAD_W } from '../grid/view.js';
+import { grid, setZoom, redraw, HEAD_W } from '../grid/view.js';
 
 let guides = null; // cached pagination for the visible sheet
 let showGuides = true;
@@ -17,6 +17,12 @@ export function fitWidth() {
   setZoom((stage.clientWidth - 12) / (HEAD_W + w));
   app.doc.fit = true;
   stage.scrollLeft = 0;
+}
+
+function actualSize() {
+  if (!app.doc) return;
+  app.doc.fit = false;
+  setZoom(1);
 }
 
 async function pageSetup() {
@@ -74,8 +80,8 @@ export default function pagelayout() {
   app.on('sheet', () => { stale(); if (app.doc.fit) fitWidth(); });
   app.on('show', (doc) => {
     stale();
-    // every freshly opened or new document is fitted to the screen width
-    if (doc && (doc.zoom === null || doc.fit)) requestAnimationFrame(fitWidth);
+    // documents open at 100%; one that was switched to "fit width" stays fitted
+    if (doc?.fit) requestAnimationFrame(fitWidth);
   });
   let timer;
   new ResizeObserver(() => {
@@ -83,6 +89,7 @@ export default function pagelayout() {
     timer = setTimeout(() => { if (app.doc?.fit) fitWidth(); }, 100);
   }).observe($('#stage'));
   $('#zoomPct').onclick = fitWidth;
+  $('#zoomActual').onclick = actualSize;
   $('#zoomIn').addEventListener('click', () => (app.doc.fit = false));
   $('#zoomOut').addEventListener('click', () => (app.doc.fit = false));
   $('#stage').addEventListener('wheel', (e) => { if (e.ctrlKey && app.doc) app.doc.fit = false; });
@@ -95,6 +102,6 @@ export default function pagelayout() {
     } },
     { tab: 'Page', group: 'view', id: 'guides', label: '┊ Page breaks', title: 'Show or hide A4 page breaks', active: () => showGuides, run: () => { showGuides = !showGuides; redraw(); app.updateRibbon(); } },
     { tab: 'View', group: 'zoom', id: 'fit', label: '⤢ Fit width', title: 'Fit the A4 page to the screen width', run: fitWidth },
-    { tab: 'View', group: 'zoom', id: 'z100', label: '100%', title: 'Actual size', run: () => { app.doc.fit = false; setZoom(1); layout(); } },
+    { tab: 'View', group: 'zoom', id: 'z100', label: '100%', title: 'Actual size', run: actualSize },
   );
 }

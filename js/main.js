@@ -4,8 +4,9 @@ import { $ } from './ui.js';
 
 import format from './features/format.js';
 import structure from './features/structure.js';
+import clipboard from './features/clipboard.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure];
+const features = [format, structure, clipboard];
 
 initGrid();
 for (const feature of features) feature();

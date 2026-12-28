@@ -147,7 +147,7 @@ export async function insertOrEdit() {
 
 export default function tables() {
   app.ribbon(
-    { tab: 'Insert', group: 'table', id: 'table', label: '▦ Table', title: 'Insert or restyle a table (Ctrl+T)', run: insertOrEdit },
+    { tab: 'Insert', group: 'table', id: 'table', label: '▦ Table', title: 'Insert or restyle a table (Alt+T)', run: insertOrEdit },
     { tab: 'Home', group: 'styles', id: 'tableStyle', label: '🎨 Table styles', title: 'Format as table with a preset style', run: insertOrEdit },
   );
   app.cellMenu.push((hit) => (hit.area === 'cell' ? [{ label: tableAt(app.view.r, app.view.c) ? 'Edit table style…' : 'Insert table…', run: insertOrEdit }] : []));
@@ -161,6 +161,6 @@ export default function tables() {
     });
   });
   addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.altKey) && e.key.toLowerCase() === 't' && app.doc && !document.querySelector('dialog[open]')) { e.preventDefault(); insertOrEdit(); }
+    if (e.altKey && !e.ctrlKey && e.code === 'KeyT' && app.doc && !document.querySelector('dialog[open]')) { e.preventDefault(); insertOrEdit(); }
   });
 }

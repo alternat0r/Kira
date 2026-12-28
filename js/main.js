@@ -29,8 +29,9 @@ import notes from './features/notes.js';
 import pivot from './features/pivot.js';
 import formulas from './features/formulas.js';
 import print from './features/print.js';
+import batik from './features/batik.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts, sortfilter, find, condformat, validation, notes, pivot, formulas, print];
+const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts, sortfilter, find, condformat, validation, notes, pivot, formulas, print, batik];
 
 initGrid();
 for (const feature of features) feature();

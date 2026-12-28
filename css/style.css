@@ -244,3 +244,42 @@ dialog input[type='search'] { width: 100%; }
   #printArea img { display: block; break-after: page; }
   #printArea img:last-child { break-after: auto; }
 }
+
+/* ---- batik background on the main page ---- */
+#batik { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#batik svg { position: absolute; }
+.bk-field { inset: 0; opacity: 0.17; -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 34%, #0000 25%, #000 85%); mask-image: radial-gradient(ellipse 62% 70% at 50% 34%, #0000 25%, #000 85%); }
+.bk-petal { fill: #8e3f9f; }
+.bk-core { fill: #d98a00; }
+.bk-seed { fill: #fff4d6; }
+.bk-lattice { fill: none; stroke: #5b2a86; stroke-width: 1.4; }
+.bk-vine { fill: none; stroke: #0f8b8d; stroke-width: 3; stroke-linecap: round; }
+.bk-dots { fill: #d98a00; }
+.bk-wau { width: clamp(110px, 19vw, 250px); opacity: 0.85; filter: drop-shadow(0 8px 12px #2b1a3f33); }
+.bk-wau.left { left: -18px; top: 26px; transform: rotate(-18deg); }
+.bk-wau.right { right: -12px; top: 150px; transform: rotate(16deg) scale(0.82); }
+.bk-wing, .bk-tail { fill: #5b2a86; stroke: #d98a00; stroke-width: 3; stroke-linejoin: round; }
+.bk-line { fill: none; stroke: #ffd47a; stroke-width: 1.8; stroke-linecap: round; }
+.bk-wau .bk-petal { fill: #ffb627; }
+.bk-wau .bk-core { fill: #c2386f; }
+.bk-band { left: 0; bottom: 0; }
+.bk-ground { fill: #3d1a5e; }
+.bk-gold { fill: none; stroke: #ffc457; stroke-width: 2; }
+.bk-scroll { fill: none; stroke: #ffc457; stroke-width: 3; stroke-linecap: round; }
+.bk-band .bk-petal { fill: #e86a92; }
+[data-theme='dark'] .bk-field { opacity: 0.22; }
+[data-theme='dark'] .bk-lattice { stroke: #b98ae0; }
+[data-theme='dark'] .bk-wau { opacity: 0.6; }
+[data-theme='dark'] .bk-band { opacity: 0.75; }
+@media (max-width: 760px) {
+  .bk-wau { width: 90px; opacity: 0.5; }
+  .bk-wau.right { top: auto; bottom: 66px; }
+}
+#shareApp { color: #c2386f; border-color: #c2386f66; font-weight: 600; }
+[data-theme='dark'] #shareApp { color: #ff9dbb; }
+.copyrow { display: flex; gap: 8px; }
+.copyrow input { flex: 1; min-width: 0; }
+.sharelinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sharelinks a { padding: 7px 14px; border: 1px solid var(--edge); border-radius: 8px; color: var(--accent); text-decoration: none; }
+.sharelinks a:hover { background: var(--soft); }
+.docsframe { width: 100%; height: 62dvh; border: 1px solid var(--edge); border-radius: 10px; }

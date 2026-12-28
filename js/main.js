@@ -11,8 +11,9 @@ import theme from './features/theme.js';
 import home from './features/home.js';
 import documents from './features/documents.js';
 import files from './features/files.js';
+import pagelayout from './features/pagelayout.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files];
+const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout];
 
 initGrid();
 for (const feature of features) feature();

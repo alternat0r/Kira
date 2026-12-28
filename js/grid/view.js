@@ -245,6 +245,16 @@ function jump(dr, dc, extend) {
   scrollIntoView(app.view.ar, app.view.ac);
 }
 
+// Tab / Enter movement. Like Excel, Enter after a run of Tabs returns to the column the row started in.
+function advance(dr, dc) {
+  const v = app.view;
+  if (dc > 0) v.tabStart ??= v.c;
+  const back = dr > 0 ? v.tabStart : undefined;
+  if (dr) v.tabStart = undefined;
+  if (back !== undefined) moveTo(v.r, back);
+  step(dr, dc);
+}
+
 // ---- editing ----
 const editText = (sh, r, c) => {
   const cell = getCell(sh, r, c);
@@ -323,15 +333,7 @@ export function commitEdit(move) {
     });
   }
   stage.focus({ preventScroll: true });
-  if (move) {
-    // like Excel: Enter after a run of Tabs returns to the column where the row was started
-    const v = app.view;
-    if (move[1] > 0) v.tabStart ??= e.c;
-    const back = move[0] > 0 ? v.tabStart : undefined;
-    if (move[0]) v.tabStart = undefined;
-    moveTo(e.r, back ?? e.c);
-    step(move[0], move[1]);
-  }
+  if (move) { moveTo(e.r, e.c); advance(...move); }
   else app.emit('select');
 }
 
@@ -436,9 +438,9 @@ function onKey(e) {
   const arrows = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
   const v = app.view;
   const page = Math.max(1, Math.floor(stage.clientHeight / grid.zoom / DEF_ROW_H) - 3);
-  if (arrows[e.key]) (ctrl ? jump : step)(...arrows[e.key], e.shiftKey);
-  else if (e.key === 'Tab') step(0, e.shiftKey ? -1 : 1);
-  else if (e.key === 'Enter') step(e.shiftKey ? -1 : 1, 0);
+  if (arrows[e.key]) { v.tabStart = undefined; (ctrl ? jump : step)(...arrows[e.key], e.shiftKey); }
+  else if (e.key === 'Tab') advance(0, e.shiftKey ? -1 : 1);
+  else if (e.key === 'Enter') advance(e.shiftKey ? -1 : 1, 0);
   else if (e.key === 'PageDown' || e.key === 'PageUp') {
     if (ctrl) return;
     step(e.key === 'PageDown' ? page : -page, 0, e.shiftKey);

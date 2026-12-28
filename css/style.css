@@ -88,7 +88,7 @@ input, select, textarea { background: var(--paper); border: 1px solid var(--edge
 #ribbonTabs button[aria-selected='true'] { border-bottom-color: var(--accent2); color: var(--accent); font-weight: 700; }
 #ribbon {
   display: flex; gap: 0; padding: 5px 6px; background: var(--paper); border-bottom: 1px solid var(--edge);
-  overflow-x: auto; scrollbar-width: thin; flex: none; min-height: 50px;
+  flex-wrap: wrap; row-gap: 4px; scrollbar-width: thin; flex: none; min-height: 50px;
 }
 .group { display: flex; align-items: center; gap: 3px; padding: 0 8px; border-right: 1px solid var(--edge); flex: none; }
 .group:last-child { border-right: 0; }
@@ -146,5 +146,6 @@ dialog label input, dialog label select, dialog label textarea { color: var(--te
 @media (max-width: 760px) {
   #logo .word, #status { display: none; }
   #nameBox { width: 66px; }
+  #ribbon { flex-wrap: nowrap; overflow-x: auto; }
   #topbar { padding: 4px 6px; gap: 4px; }
 }

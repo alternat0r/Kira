@@ -30,9 +30,9 @@ import pivot from './features/pivot.js';
 import formulas from './features/formulas.js';
 import print from './features/print.js';
 import batik from './features/batik.js';
-import sharing_tmp from './features/sharing_tmp.js';
+import sharing from './features/share.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts, sortfilter, find, condformat, validation, notes, pivot, formulas, print, batik, sharing_tmp];
+const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts, sortfilter, find, condformat, validation, notes, pivot, formulas, print, batik, sharing];
 
 initGrid();
 for (const feature of features) feature();

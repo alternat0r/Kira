@@ -72,7 +72,7 @@ export const app = {
   },
 
   // ---- ribbon ----
-  ribbonTabs: ['Home', 'Insert', 'Page', 'Formulas', 'Data', 'View', 'File'],
+  ribbonTabs: ['File', 'Home', 'Insert', 'Page', 'Formulas', 'Data', 'View'],
   ribbonTab: 'Home',
   ribbonItems: [],
   /** item: {tab, group, label, title, run, active?} or {tab, group, node} */

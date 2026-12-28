@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 2026-12-28
+
+The File tab now sits next to Home.
+
 ## 1.1.0 — 2026-12-28
 
 New green banana leaf colour scheme across the app, main page art, icons and documentation.

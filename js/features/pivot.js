@@ -75,7 +75,7 @@ async function pivot() {
     });
     const width = cols.length + 1;
     for (let c = 0; c <= width; c++) out.colW[c] = 130;
-    out.tables = [{ id: 'pivot' + Date.now(), r1: 0, c1: 0, r2: p.rows.length + 1, c2: width, style: 'TableStyleMedium9', header: true, banded: true, total: false }];
+    out.tables = [{ id: 'pivot' + Date.now(), r1: 0, c1: 0, r2: p.rows.length + 1, c2: width, style: 'TableStyleMedium7', header: true, banded: true, total: false }];
   });
   gotoSheet(app.wb.active);
 }

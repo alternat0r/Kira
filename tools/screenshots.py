@@ -25,7 +25,7 @@ SEED = """() => {
       put(r, 3, 1.5 + (r % 5), { nf: '"RM"#,##0.00' }); put(r, 4, `=C${r + 1}*D${r + 1}`, { nf: '"RM"#,##0.00' });
     }
     app.sheet.colW[0] = 140; app.sheet.colW[4] = 110;
-    app.sheet.tables = [{ id: 't', r1: 0, c1: 0, r2: 130, c2: 4, style: 'TableStyleMedium9', header: true, banded: true }];
+    app.sheet.tables = [{ id: 't', r1: 0, c1: 0, r2: 130, c2: 4, style: 'TableStyleMedium7', header: true, banded: true }];
     app.sheet.freeze = { r: 1, c: 0 };
   });
   app.doc.dirty = false;
@@ -109,7 +109,7 @@ try:
 
         picture = ev("""(() => {
           const c = document.createElement('canvas'); c.width = 900; c.height = 600; const g = c.getContext('2d');
-          const sky = g.createLinearGradient(0, 0, 0, 600); sky.addColorStop(0, '#3d1a5e'); sky.addColorStop(1, '#f2a33a');
+          const sky = g.createLinearGradient(0, 0, 0, 600); sky.addColorStop(0, '#1f4a14'); sky.addColorStop(1, '#f2a33a');
           g.fillStyle = sky; g.fillRect(0, 0, 900, 600);
           g.fillStyle = '#ffe3a3'; g.beginPath(); g.arc(450, 330, 110, 0, 7); g.fill();
           g.fillStyle = '#1d4d3f'; g.beginPath(); g.moveTo(0, 600); g.lineTo(0, 440); g.quadraticCurveTo(230, 300, 470, 470); g.quadraticCurveTo(700, 340, 900, 420); g.lineTo(900, 600); g.fill();

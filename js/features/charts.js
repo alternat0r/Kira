@@ -8,7 +8,7 @@ import { rectOf } from '../grid/geometry.js';
 import { kinds, updateObject, selectObject } from './objects.js';
 
 const TYPES = [['column', 'Column'], ['bar', 'Bar'], ['line', 'Line'], ['area', 'Area'], ['pie', 'Pie'], ['doughnut', 'Doughnut'], ['scatter', 'Scatter']];
-const COLORS = ['#5b2a86', '#d98a00', '#0f8b8d', '#c2386f', '#3d6bd1', '#4a9a3f', '#b0472f', '#6b6f76'];
+const COLORS = ['#3f7d20', '#d9a400', '#0f8b8d', '#8fb82e', '#3d6bd1', '#b0472f', '#1f4a14', '#6b6f76'];
 
 /** Read categories and series from a chart's range. */
 export function chartData(chart, env) {

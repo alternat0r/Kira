@@ -9,8 +9,8 @@ export const cellPainters = []; // (g, env, r, c, rect, style) => extra decorati
 export const overlayPainters = []; // (g, env) => floating objects such as images and charts
 
 export const THEMES = {
-  light: { cell: '#ffffff', grid: '#e1dbe8', text: '#221433' },
-  dark: { cell: '#1a1425', grid: '#342a45', text: '#eee8f7' },
+  light: { cell: '#ffffff', grid: '#dbe5d0', text: '#17260f' },
+  dark: { cell: '#121b0d', grid: '#293a22', text: '#e8f2df' },
 };
 export const fontOf = (s) =>
   `${s.i ? 'italic ' : ''}${s.b ? 'bold ' : ''}${((s.size || 11) * 4) / 3}px "${s.font || 'Calibri'}", Carlito, system-ui, sans-serif`;
@@ -163,7 +163,7 @@ function drawText(g, env, { r, c, s, rect, merged }, d) {
     g.fillStyle = s.fill || theme.cell;
     g.fillRect(x, y, w - 1, h - 1);
   }
-  g.fillStyle = d.color || s.color || (s.fill ? (isLight(s.fill) ? '#221433' : '#ffffff') : theme.text);
+  g.fillStyle = d.color || s.color || (s.fill ? (isLight(s.fill) ? '#17260f' : '#ffffff') : theme.text);
   g.textBaseline = 'alphabetic';
   g.textAlign = align;
   const size = ((s.size || 11) * 4) / 3;

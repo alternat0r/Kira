@@ -14,7 +14,7 @@ export const TABLE_STYLES = [
   ['TableStyleMedium4', 'Slate', '#6b6f76', '#ffffff', '#ececee', '#c4c6ca'],
   ['TableStyleMedium5', 'Kunyit', '#d98a00', '#ffffff', '#fdf0d0', '#f2c766'],
   ['TableStyleMedium6', 'Nila', '#3d4db0', '#ffffff', '#e1e5f7', '#a9b2e3'],
-  ['TableStyleMedium7', 'Pandan', '#3c8a4a', '#ffffff', '#e0f2e3', '#a5d3ad'],
+  ['TableStyleMedium7', 'Daun pisang', '#2f6b1f', '#ffffff', '#e3f1cf', '#a9cf85'],
   ['TableStyleMedium9', 'Plum', '#5b2a86', '#ffffff', '#efe4fb', '#c6a6e6'],
   ['TableStyleDark2', 'Night', '#262626', '#ffffff', '#d9d9d9', '#8c8c8c'],
   ['TableStyleDark9', 'Hibiscus', '#9e1f45', '#ffffff', '#f9dde5', '#e79ab1'],
@@ -74,7 +74,7 @@ function swatch([name, label, head, headText, band, line]) {
 
 /** Gallery dialog. Resolves with {style, header, banded, total, firstCol, range} or {remove: true}. */
 function tableDialog(table, range) {
-  let style = table?.style || 'TableStyleMedium9';
+  let style = table?.style || 'TableStyleMedium7';
   const gallery = el('div', { class: 'gallery', role: 'listbox' });
   const paintGallery = () => gallery.replaceChildren(...TABLE_STYLES.map(swatch).map((s) => el('button', {
     type: 'button', role: 'option', class: s.name === style ? 'active' : '', ariaSelected: String(s.name === style),

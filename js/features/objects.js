@@ -47,7 +47,7 @@ export default function objects() {
         g.restore();
         if (env.interactive && selected?.id === o.id) {
           g.save();
-          g.strokeStyle = '#d98a00';
+          g.strokeStyle = '#b38f00';
           g.lineWidth = 1.5;
           g.strokeRect(o.x, o.y, o.w, o.h);
           g.fillStyle = '#ffffff';

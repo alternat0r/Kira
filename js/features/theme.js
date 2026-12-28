@@ -15,7 +15,7 @@ export default function theme() {
     if (save) localStorage.setItem('kira.theme', t);
     button.innerHTML = ICONS[t];
     button.title = button.ariaLabel = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-    $('meta[name="theme-color"]').content = t === 'dark' ? '#211930' : '#5b2a86';
+    $('meta[name="theme-color"]').content = t === 'dark' ? '#17220f' : '#2f6b1f';
     if (app.doc) redraw();
     app.emit('theme', t);
   };

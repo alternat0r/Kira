@@ -150,7 +150,7 @@ export default function sortfilter() {
       if (!env.geo.col.size(c)) continue;
       const x = env.geo.col.offset(c + 1) - BTN - 2, y = env.geo.row.offset(f.r1 + 1) - BTN - 3;
       const on = !!f.cols[c];
-      g.fillStyle = on ? accent : '#f4f1f8';
+      g.fillStyle = on ? accent : '#f0f6e8';
       g.fillRect(x, y, BTN, BTN);
       g.strokeStyle = accent;
       g.lineWidth = 1;

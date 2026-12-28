@@ -49,7 +49,7 @@ export default function pagelayout() {
     const { colPages, rowPages, pages } = guides;
     g.save();
     // page number watermarks
-    g.fillStyle = document.documentElement.dataset.theme === 'dark' ? '#ffffff14' : '#5b2a8618';
+    g.fillStyle = document.documentElement.dataset.theme === 'dark' ? '#ffffff14' : '#2f6b1f18';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     pages.forEach((p, i) => {
@@ -59,7 +59,7 @@ export default function pagelayout() {
       g.font = `700 ${Math.min(64, w / 6)}px system-ui`;
       g.fillText(`Page ${i + 1}`, x + w / 2, y + Math.min(h, 700) / 2);
     });
-    g.strokeStyle = '#d98a00';
+    g.strokeStyle = '#b38f00';
     g.setLineDash([8, 5]);
     g.lineWidth = 1.5;
     const right = env.geo.col.offset(colPages.at(-1)[1] + 1), bottom = env.geo.row.offset(rowPages.at(-1)[1] + 1);

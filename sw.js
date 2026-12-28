@@ -1,5 +1,5 @@
 // Offline support. Network first, so a new release is picked up as soon as you are online.
-const CACHE = 'kira-v1.1.1';
+const CACHE = 'kira-v1.1.2';
 const FILES = [
   './',
   'css/docs.css',

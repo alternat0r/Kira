@@ -20,8 +20,9 @@ import versions from './features/versions.js';
 import tables from './features/tables.js';
 import objects from './features/objects.js';
 import images from './features/images.js';
+import charts from './features/charts.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images];
+const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts];
 
 initGrid();
 for (const feature of features) feature();

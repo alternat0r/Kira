@@ -3,8 +3,9 @@ import { initGrid, setZoom, grid } from './grid/view.js';
 import { $ } from './ui.js';
 
 import format from './features/format.js';
+import structure from './features/structure.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format];
+const features = [format, structure];
 
 initGrid();
 for (const feature of features) feature();

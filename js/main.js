@@ -26,8 +26,9 @@ import find from './features/find.js';
 import condformat from './features/condformat.js';
 import validation from './features/validation.js';
 import notes from './features/notes.js';
+import pivot from './features/pivot.js';
 // Each feature module registers its own ribbon buttons, menus and event handlers.
-const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts, sortfilter, find, condformat, validation, notes];
+const features = [format, structure, clipboard, sheets, statusbar, theme, home, documents, files, pagelayout, thumbnails, dragdrop, sizeguard, recent, versions, tables, objects, images, charts, sortfilter, find, condformat, validation, notes, pivot];
 
 initGrid();
 for (const feature of features) feature();
